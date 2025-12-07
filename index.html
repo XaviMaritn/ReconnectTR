@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reconnect</title>
+
+<style>
+    :root {
+        --bg: #ffffff;
+        --text: #111;
+        --card: #f4f4f4;
+        --button-bg: #111;
+        --button-text: #fff;
+    }
+
+    .dark {
+        --bg: #0f0f0f;
+        --text: #f1f1f1;
+        --card: #1a1a1a;
+        --button-bg: #f1f1f1;
+        --button-text: #111;
+    }
+
+    body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        transition: background 0.3s, color 0.3s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    header {
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    #themeToggle, #langSelect {
+        position: absolute;
+        top: 20px;
+        font-size: 1rem;
+        opacity: 0.8;
+        cursor: pointer;
+        background: none;
+        border: none;
+        color: var(--text);
+    }
+
+    #themeToggle {
+        right: 20px;
+    }
+
+    #langSelect {
+        right: 60px;
+    }
+
+    .card {
+        margin-top: 50px;
+        background: var(--card);
+        padding: 30px;
+        border-radius: 16px;
+        width: 85%;
+        max-width: 700px;
+        text-align: center;
+        min-height: 120px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.5rem;
+        line-height: 1.5;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.4s ease;
+    }
+
+    .card.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    button {
+        margin-top: 30px;
+        padding: 16px 40px;
+        background: var(--button-bg);
+        color: var(--button-text);
+        border: none;
+        border-radius: 40px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:active {
+        transform: scale(0.97);
+    }
+
+    footer {
+        margin-top: auto;
+        margin-bottom: 20px;
+        opacity: 0.5;
+    }
+</style>
+</head>
+
+<body>
+
+<button id="langSelect">🌐</button>
+<button id="themeToggle">🌓</button>
+
+<header>
+    <h1 id="title">Reconnect</h1>
+    <h2 id="subtitle">Una pausa per tornar al món.</h2>
+</header>
+
+<div id="card" class="card">Prem el botó per començar</div>
+
+<button id="btn">Mostra una proposta</button>
+
+<footer>Xavi Martin — Ideador</footer>
+
+<script>
+/* ─────────────────────────────────────────────
+   Idiomes
+────────────────────────────────────────────── */
+const texts = {
+  ca: {
+    title: "Reconnect",
+    subtitle: "Una pausa per tornar al món.",
+    start: "Prem el botó per començar",
+    button: "Mostra una proposta",
+    list: [
+      // ACTIVITATS + FRASES (CATALÀ)
+      "Pregunta als teus pares si els pots ajudar en alguna cosa.",
+      "Ordena la teva habitació.",
+      "Fes una volta pel barri.",
+      "Fes 30 flexions.",
+      "Llegeix 10 pàgines d’un llibre.",
+      "Escriu 3 reptes per a aquest mes.",
+      "Dibuixa el que vulguis.",
+      "Redacta un petit poema.",
+      "Dibuixa com et veuràs d’aquí 10 anys.",
+      "Reflexiona sobre el que has fet avui.",
+      "El mòbil pot robar-te el temps que mai recuperaràs.",
+      "Cada hora enganxat a la pantalla és una hora menys de vida real.",
+      "L’addicció al mòbil és invisible, però les seves conseqüències són reals.",
+      "Cada notificació és una cadena que et lliga a la pantalla."
+    ]
+  },
+
+  es: {
+    title: "Reconnect",
+    subtitle: "Una pausa para volver al mundo.",
+    start: "Pulsa el botón para empezar",
+    button: "Mostrar propuesta",
+    list: [
+      // ACTIVIDADES + FRASES (ESPAÑOL)
+      "Pregunta a tus padres si puedes ayudarles en algo.",
+      "Ordena tu habitación.",
+      "Da una vuelta por el barrio.",
+      "Haz 30 flexiones.",
+      "Lee 10 páginas de un libro.",
+      "Escribe 3 retos para este mes.",
+      "Dibuja lo que quieras.",
+      "Escribe un pequeño poema.",
+      "Dibuja cómo te verás dentro de 10 años.",
+      "Reflexiona sobre lo que has hecho hoy.",
+      "El móvil puede robarte el tiempo que nunca recuperarás.",
+      "Cada hora pegado a la pantalla es una hora menos de vida real.",
+      "La adicción al móvil es invisible, pero sus consecuencias son reales.",
+      "Cada notificación es una cadena que te ata a la pantalla."
+    ]
+  },
+
+  en: {
+    title: "Reconnect",
+    subtitle: "A pause to return to the world.",
+    start: "Press the button to begin",
+    button: "Show a suggestion",
+    list: [
+      // ACTIVITIES + PHRASES (ENGLISH)
+      "Ask your parents if you can help them with something.",
+      "Clean your room.",
+      "Take a walk around the neighborhood.",
+      "Do 30 push-ups.",
+      "Read 10 pages of a book.",
+      "Write 3 goals for this month.",
+      "Draw anything you like.",
+      "Write a short poem.",
+      "Draw how you think you’ll look in 10 years.",
+      "Reflect on what you’ve done today.",
+      "Your phone can steal time you will never get back.",
+      "Every hour on your phone is one hour less of real life.",
+      "Phone addiction is invisible, but its consequences are real.",
+      "Every notification is a chain tying you to the screen."
+    ]
+  }
+};
+
+/* ─────────────────────────────────────────────
+   Detectar idioma guardat
+────────────────────────────────────────────── */
+let currentLang = localStorage.getItem("lang") || "ca";
+
+function updateLanguage() {
+    const t = texts[currentLang];
+    document.getElementById("title").textContent = t.title;
+    document.getElementById("subtitle").textContent = t.subtitle;
+    document.getElementById("card").textContent = t.start;
+    document.getElementById("btn").textContent = t.button;
+}
+
+updateLanguage();
+
+/* ─────────────────────────────────────────────
+   Canviar idioma
+────────────────────────────────────────────── */
+document.getElementById("langSelect").addEventListener("click", () => {
+    if (currentLang === "ca") currentLang = "es";
+    else if (currentLang === "es") currentLang = "en";
+    else currentLang = "ca";
+
+    localStorage.setItem("lang", currentLang);
+    updateLanguage();
+});
+
+
+/* ─────────────────────────────────────────────
+   Mostrar proposta
+────────────────────────────────────────────── */
+const btn = document.getElementById("btn");
+const card = document.getElementById("card");
+
+btn.addEventListener("click", () => {
+    const options = texts[currentLang].list;
+    const text = options[Math.floor(Math.random() * options.length)];
+    card.classList.remove("show");
+    setTimeout(() => {
+        card.textContent = text;
+        card.classList.add("show");
+    }, 200);
+});
+
+/* ─────────────────────────────────────────────
+   Mode clar/fosc
+────────────────────────────────────────────── */
+if (localStorage.getItem("theme") === "dark")
+    document.body.classList.add("dark");
+
+document.getElementById("themeToggle").addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    localStorage.setItem(
+        "theme",
+        document.body.classList.contains("dark") ? "dark" : "light"
+    );
+});
+</script>
+
+</body>
+</html>
